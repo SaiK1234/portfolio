@@ -1,0 +1,600 @@
+/* ===== Reveal Animations ===== */
+.reveal-text,
+.reveal-top,
+.reveal-bottom,
+.reveal-left,
+.reveal-right {
+    position: relative;
+    opacity: 0;
+}
+
+.reveal-text {
+    transform: translateY(20px);
+}
+
+.reveal-top {
+    transform: translateY(-50px);
+}
+
+.reveal-bottom {
+    transform: translateY(50px);
+}
+
+.reveal-left {
+    transform: translateX(-50px);
+}
+
+.reveal-right {
+    transform: translateX(50px);
+}
+
+.reveal-text.active,
+.reveal-top.active,
+.reveal-bottom.active,
+.reveal-left.active,
+.reveal-right.active {
+    transform: translate(0);
+    opacity: 1;
+    transition: transform 0.8s var(--transition-medium), opacity 0.8s var(--transition-medium);
+}
+
+/* Delay classes for staggered animations */
+.delay-1 {
+    transition-delay: 0.2s;
+}
+
+.delay-2 {
+    transition-delay: 0.4s;
+}
+
+.delay-3 {
+    transition-delay: 0.6s;
+}
+
+.delay-4 {
+    transition-delay: 0.8s;
+}
+
+.delay-5 {
+    transition-delay: 1s;
+}
+
+/* ===== Scroll Animations ===== */
+.scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--text-color);
+    opacity: 0.7;
+    transition: opacity var(--transition-fast);
+}
+
+.dark-mode .scroll-indicator {
+    color: var(--dark-text);
+}
+
+.scroll-indicator span {
+    font-size: var(--small-size);
+    margin-bottom: 8px;
+}
+
+.scroll-indicator i {
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-10px);
+    }
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+/* ===== Skill Bars Animation ===== */
+.skill-progress {
+    width: 0;
+    height: 8px;
+    background: var(--gradient-1);
+    border-radius: var(--border-radius-full);
+    transition: width 1.5s ease-in-out;
+}
+
+/* ===== Circular Progress Animation ===== */
+.circular-progress {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin: 0 auto 10px;
+}
+
+.circular-progress::before {
+    content: '';
+    position: absolute;
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    background-color: var(--card-bg);
+    z-index: 1;
+}
+
+.dark-mode .circular-progress::before {
+    background-color: var(--dark-card-bg);
+}
+
+.circular-progress::after {
+    content: '';
+    position: absolute;
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    background: conic-gradient(var(--primary-color) 0%, var(--primary-color) var(--percent), transparent var(--percent), transparent 100%);
+    transform: rotate(-90deg);
+    transition: background 1.5s ease-in-out;
+}
+
+.circular-progress .inner {
+    position: relative;
+    z-index: 2;
+    font-weight: 600;
+    font-size: var(--small-size);
+}
+
+/* ===== Particle Animation ===== */
+.particles-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: var(--z-back);
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    opacity: 0.5;
+    animation: float 15s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) translateX(0);
+    }
+    25% {
+        transform: translateY(-30px) translateX(30px);
+    }
+    50% {
+        transform: translateY(-60px) translateX(0);
+    }
+    75% {
+        transform: translateY(-30px) translateX(-30px);
+    }
+}
+
+/* ===== Home Section Text Animation ===== */
+.home-section h1,
+.home-section h2,
+.home-section p {
+    overflow: hidden;
+    position: relative;
+}
+
+.home-section h1::after,
+.home-section h2::after,
+.home-section p::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-color);
+    animation: reveal 1.5s ease forwards;
+}
+
+.dark-mode .home-section h1::after,
+.dark-mode .home-section h2::after,
+.dark-mode .home-section p::after {
+    background: var(--dark-bg);
+}
+
+.home-section h2::after {
+    animation-delay: 0.3s;
+}
+
+.home-section p::after {
+    animation-delay: 0.6s;
+}
+
+@keyframes reveal {
+    0% {
+        width: 100%;
+    }
+    100% {
+        width: 0;
+    }
+}
+
+/* ===== Image Hover Effect ===== */
+.image-wrapper {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--border-radius-lg);
+    box-shadow: 0 10px 30px var(--shadow-color);
+}
+
+.dark-mode .image-wrapper {
+    box-shadow: 0 10px 30px var(--shadow-color-dark);
+}
+
+.image-wrapper img {
+    transition: transform var(--transition-medium);
+}
+
+.image-wrapper:hover img {
+    transform: scale(1.05);
+}
+
+.image-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, rgba(108, 99, 255, 0.3), rgba(245, 0, 87, 0.3));
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.image-wrapper:hover::after {
+    opacity: 1;
+}
+
+/* ===== Card Hover Animation ===== */
+.card {
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px var(--shadow-color);
+}
+
+.dark-mode .card:hover {
+    box-shadow: 0 15px 30px var(--shadow-color-dark);
+}
+
+/* ===== Social Icons Animation ===== */
+.social-icon {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--card-bg);
+    color: var(--primary-color);
+    margin: 0 5px;
+    transition: transform var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+    box-shadow: 0 4px 6px var(--shadow-color);
+}
+
+.dark-mode .social-icon {
+    background-color: var(--dark-card-bg);
+    box-shadow: 0 4px 6px var(--shadow-color-dark);
+}
+
+.social-icon:hover {
+    transform: translateY(-5px) rotate(10deg);
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* ===== Project Card Animation ===== */
+.project-card {
+    transition: transform var(--transition-medium), box-shadow var(--transition-medium);
+    position: relative;
+    overflow: hidden;
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px var(--shadow-color);
+}
+
+.dark-mode .project-card:hover {
+    box-shadow: 0 15px 30px var(--shadow-color-dark);
+}
+
+.project-img {
+    position: relative;
+    overflow: hidden;
+}
+
+.project-img::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.6) 100%);
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.project-card:hover .project-img::after {
+    opacity: 1;
+}
+
+.project-card:hover img {
+    transform: scale(1.1);
+}
+
+.project-img img {
+    transition: transform var(--transition-medium);
+}
+
+/* ===== Modal Animation ===== */
+.modal-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: var(--z-modal);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition-medium), visibility var(--transition-medium);
+}
+
+.modal-container.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal {
+    width: 90%;
+    max-width: 800px;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: var(--spacing-lg);
+    border-radius: var(--border-radius-lg);
+    position: relative;
+    transform: scale(0.8);
+    transition: transform var(--transition-medium);
+}
+
+.modal-container.show .modal {
+    transform: scale(1);
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 30px;
+    height: 30px;
+    font-size: 1.5rem;
+    color: var(--text-color);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: transparent;
+    border-radius: 50%;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.dark-mode .modal-close {
+    color: var(--dark-text);
+}
+
+.modal-close:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.dark-mode .modal-close:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ===== Form Animation ===== */
+.form-group {
+    position: relative;
+    margin-bottom: var(--spacing-lg);
+}
+
+.form-group label {
+    position: absolute;
+    top: -10px;
+    left: 10px;
+    font-size: 0.75rem;
+    background-color: var(--card-bg);
+    padding: 0 5px;
+    color: var(--text-color-light);
+    transition: all var(--transition-fast);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.dark-mode .form-group label {
+    background-color: var(--dark-card-bg);
+}
+
+.form-group textarea ~ label {
+    top: -10px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.dark-mode .form-group input,
+.dark-mode .form-group textarea {
+    border-color: var(--dark-border);
+    background-color: var(--dark-card-bg);
+    color: var(--dark-text);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(108, 99, 255, 0.2);
+}
+
+.form-group input:focus ~ label,
+.form-group textarea:focus ~ label {
+    color: var(--primary-color);
+}
+
+.form-error {
+    color: var(--secondary-color);
+    font-size: 0.75rem;
+    margin-top: 5px;
+    display: none;
+}
+
+.form-group.error input,
+.form-group.error textarea {
+    border-color: var(--secondary-color);
+}
+
+.form-group.error .form-error {
+    display: block;
+}
+
+.form-status {
+    margin-top: var(--spacing-lg);
+    display: none;
+}
+
+.success-message,
+.error-message {
+    display: flex;
+    align-items: center;
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-md);
+    margin-bottom: var(--spacing-md);
+}
+
+.success-message {
+    background-color: rgba(76, 175, 80, 0.1);
+    color: #4CAF50;
+}
+
+.error-message {
+    background-color: rgba(244, 67, 54, 0.1);
+    color: #F44336;
+}
+
+.success-message i,
+.error-message i {
+    font-size: 1.5rem;
+    margin-right: var(--spacing-md);
+}
+
+/* ===== Page Transition ===== */
+.page-transition {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--primary-color);
+    z-index: var(--z-modal);
+    transform: translateY(100%);
+}
+
+.page-transition.active {
+    animation: pageTransition 1.5s forwards;
+}
+
+@keyframes pageTransition {
+    0% {
+        transform: translateY(100%);
+    }
+    30%, 70% {
+        transform: translateY(0);
+    }
+    100% {
+        transform: translateY(-100%);
+    }
+}
+
+/* ===== Loading Animation ===== */
+.loading-animation {
+    width: 40px;
+    height: 40px;
+    position: relative;
+    margin: 0 auto;
+}
+
+.loading-animation div {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    animation: loading 1.2s linear infinite;
+}
+
+.loading-animation div:nth-child(1) {
+    top: 0;
+    left: 0;
+    animation-delay: 0s;
+}
+
+.loading-animation div:nth-child(2) {
+    top: 0;
+    right: 0;
+    animation-delay: 0.4s;
+}
+
+.loading-animation div:nth-child(3) {
+    bottom: 0;
+    right: 0;
+    animation-delay: 0.8s;
+}
+
+.loading-animation div:nth-child(4) {
+    bottom: 0;
+    left: 0;
+    animation-delay: 1.2s;
+}
+
+@keyframes loading {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.5);
+        opacity: 0.5;
+    }
+} 
