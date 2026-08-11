@@ -418,6 +418,45 @@ if (certCards.length > 0) {
     new TiltEffect(certCards, { max: 10, scale: 1.03 });
 }
 
+// Apply tilt effect to experience card
+const experienceCards = document.querySelectorAll('.experience-card[data-tilt]');
+if (experienceCards.length > 0) {
+    new TiltEffect(experienceCards, { max: 8, scale: 1.02, perspective: 1200 });
+}
+
+// Reveal experience section timeline + card animations
+const experienceSection = document.querySelector('.experience-section');
+if (experienceSection) {
+    const experienceObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+                experienceObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.25 });
+
+    experienceObserver.observe(experienceSection);
+}
+
+// Stagger education timeline items
+const timelineItems = document.querySelectorAll('.timeline-item');
+if (timelineItems.length > 0) {
+    new StaggeredAnimation(timelineItems, { staggerDelay: 0.18, threshold: 0.15 });
+}
+
+// Stagger contact methods
+const contactMethods = document.querySelectorAll('.contact-method');
+if (contactMethods.length > 0) {
+    new StaggeredAnimation(contactMethods, { staggerDelay: 0.12, className: 'active', threshold: 0.2 });
+}
+
+// Magnetic secondary buttons
+const secondaryButtons = document.querySelectorAll('.secondary-btn');
+if (secondaryButtons.length > 0) {
+    secondaryButtons.forEach(btn => new MagneticButton(btn));
+}
+
 // ===== Particles Animation =====
 class Particles {
     constructor(container, options = {}) {

@@ -597,4 +597,196 @@
         transform: scale(1.5);
         opacity: 0.5;
     }
+}
+
+/* ===== Experience Section Motion ===== */
+@keyframes orbFloat {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+    }
+    33% {
+        transform: translate(30px, -40px) scale(1.08);
+    }
+    66% {
+        transform: translate(-20px, 25px) scale(0.95);
+    }
+}
+
+@keyframes meshDrift {
+    0% {
+        background-position: 0 0;
+    }
+    100% {
+        background-position: 48px 48px;
+    }
+}
+
+@keyframes kenBurns {
+    0% {
+        transform: scale(1) translate(0, 0);
+    }
+    100% {
+        transform: scale(1.12) translate(-2%, -1%);
+    }
+}
+
+@keyframes glowPulse {
+    0%, 100% {
+        opacity: 0.55;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.9;
+        transform: scale(1.15);
+    }
+}
+
+@keyframes spinSlow {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes livePulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(72, 206, 176, 0.55);
+    }
+    70% {
+        box-shadow: 0 0 0 12px rgba(72, 206, 176, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(72, 206, 176, 0);
+    }
+}
+
+/* ===== Section-wide polish ===== */
+.about-section .image-wrapper {
+    animation: floatSoft 6s ease-in-out infinite;
+}
+
+@keyframes floatSoft {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.skill-item.active .skill-progress {
+    animation: skillShine 2s ease-in-out 1.2s;
+}
+
+@keyframes skillShine {
+    0%, 100% {
+        filter: brightness(1);
+    }
+    50% {
+        filter: brightness(1.25);
+    }
+}
+
+.certification-card {
+    transition: transform var(--transition-medium), box-shadow var(--transition-medium);
+}
+
+.certification-card:hover .cert-icon i {
+    animation: spinSlow 4s linear infinite;
+    color: var(--secondary-color);
+}
+
+.contact-method {
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    opacity: 0;
+    transform: translateY(18px);
+}
+
+.contact-method.active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.6s ease, transform 0.6s ease, box-shadow var(--transition-fast);
+}
+
+.contact-method:hover {
+    transform: translateX(8px);
+}
+
+.contact-method.active:hover {
+    transform: translateX(8px);
+}
+
+.contact-method-icon {
+    transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.contact-method:hover .contact-method-icon {
+    transform: scale(1.1) rotate(-8deg);
+}
+
+.filter-btn {
+    transition: transform var(--transition-fast), background var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.filter-btn:hover {
+    transform: translateY(-3px);
+}
+
+.nav-links a {
+    transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.nav-links a:hover {
+    transform: translateY(-2px);
+}
+
+.primary-btn,
+.secondary-btn {
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast), color var(--transition-fast);
+}
+
+.highlight {
+    position: relative;
+    display: inline-block;
+}
+
+.home-section .highlight {
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradientShift 4s ease infinite;
+    background-size: 200% 200%;
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .experience-ambient .orb,
+    .experience-ambient .mesh-grid,
+    .experience-visual img,
+    .badge-ring,
+    .experience-card-glow,
+    .about-section .image-wrapper,
+    .status-pill.live .pulse-dot,
+    .timeline-dot {
+        animation: none !important;
+    }
+
+    .experience-visual {
+        transform: none;
+    }
 } 

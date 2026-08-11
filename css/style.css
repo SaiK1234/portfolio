@@ -2210,4 +2210,416 @@ body.dark-mode .form-error {
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(-5px); }
     to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Work Experience Section ===== */
+.experience-section {
+    position: relative;
+    padding: var(--spacing-xxl) 0;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 10% 20%, rgba(94, 96, 206, 0.12), transparent 45%),
+        radial-gradient(ellipse at 90% 80%, rgba(0, 188, 212, 0.1), transparent 40%),
+        radial-gradient(ellipse at 50% 0%, rgba(255, 84, 112, 0.08), transparent 50%);
+}
+
+.dark-mode .experience-section {
+    background:
+        radial-gradient(ellipse at 10% 20%, rgba(94, 96, 206, 0.2), transparent 45%),
+        radial-gradient(ellipse at 90% 80%, rgba(0, 188, 212, 0.15), transparent 40%),
+        radial-gradient(ellipse at 50% 0%, rgba(255, 84, 112, 0.12), transparent 50%);
+}
+
+.experience-ambient {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.experience-ambient .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(40px);
+    opacity: 0.45;
+    animation: orbFloat 12s ease-in-out infinite;
+}
+
+.experience-ambient .orb-1 {
+    width: 280px;
+    height: 280px;
+    background: rgba(94, 96, 206, 0.55);
+    top: 8%;
+    left: -5%;
+    animation-delay: 0s;
+}
+
+.experience-ambient .orb-2 {
+    width: 220px;
+    height: 220px;
+    background: rgba(0, 188, 212, 0.45);
+    bottom: 10%;
+    right: -4%;
+    animation-delay: -4s;
+}
+
+.experience-ambient .orb-3 {
+    width: 160px;
+    height: 160px;
+    background: rgba(255, 84, 112, 0.4);
+    top: 45%;
+    left: 55%;
+    animation-delay: -7s;
+}
+
+.experience-ambient .mesh-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(94, 96, 206, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(94, 96, 206, 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+    animation: meshDrift 30s linear infinite;
+}
+
+.experience-section .container {
+    position: relative;
+    z-index: 1;
+}
+
+.section-lead {
+    max-width: 560px;
+    margin: 0 auto;
+    color: var(--text-color-light);
+    font-size: 1.05rem;
+}
+
+.dark-mode .section-lead {
+    color: var(--dark-text-light);
+}
+
+.experience-showcase {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: var(--spacing-xl);
+    align-items: center;
+}
+
+.experience-visual {
+    position: relative;
+    border-radius: var(--border-radius-xl);
+    overflow: hidden;
+    isolation: isolate;
+    min-height: 380px;
+    box-shadow: 0 25px 60px rgba(94, 96, 206, 0.18);
+    transform: perspective(1000px) rotateY(-4deg);
+    transition: transform var(--transition-medium), box-shadow var(--transition-medium);
+}
+
+.experience-visual:hover {
+    transform: perspective(1000px) rotateY(0deg) scale(1.02);
+    box-shadow: 0 30px 70px rgba(94, 96, 206, 0.28);
+}
+
+.experience-visual img {
+    width: 100%;
+    height: 100%;
+    min-height: 380px;
+    object-fit: cover;
+    display: block;
+    border-radius: 0;
+    animation: kenBurns 18s ease-in-out infinite alternate;
+}
+
+.experience-visual-glow {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(94, 96, 206, 0.25), transparent 40%, rgba(255, 84, 112, 0.2));
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+}
+
+.experience-visual::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: var(--border-radius-xl);
+    pointer-events: none;
+}
+
+.experience-journey {
+    position: relative;
+}
+
+.experience-timeline {
+    position: relative;
+    padding-left: 28px;
+}
+
+.experience-line {
+    position: absolute;
+    left: 7px;
+    top: 0;
+    width: 3px;
+    height: 0;
+    border-radius: var(--border-radius-full);
+    background: linear-gradient(180deg, var(--primary-color), var(--accent-color), var(--secondary-color));
+    box-shadow: 0 0 18px rgba(94, 96, 206, 0.55);
+    transition: height 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.experience-section.in-view .experience-line {
+    height: 100%;
+}
+
+.experience-card {
+    position: relative;
+    padding: var(--spacing-lg);
+    border-radius: var(--border-radius-xl);
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(40px) scale(0.96);
+    transition:
+        opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow var(--transition-medium);
+    will-change: transform;
+}
+
+.experience-section.in-view .experience-card {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition-delay: 0.25s;
+}
+
+.experience-card:hover {
+    box-shadow: 0 20px 50px rgba(94, 96, 206, 0.22);
+}
+
+.experience-card-glow {
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(94, 96, 206, 0.35), transparent 70%);
+    top: -80px;
+    right: -60px;
+    animation: glowPulse 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.experience-meta {
+    display: flex;
+    gap: var(--spacing-md);
+    align-items: flex-start;
+    margin-bottom: var(--spacing-md);
+}
+
+.company-badge {
+    position: relative;
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+}
+
+.company-badge img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid rgba(94, 96, 206, 0.35);
+    box-shadow: 0 8px 24px rgba(94, 96, 206, 0.25);
+    position: relative;
+    z-index: 1;
+}
+
+.badge-ring {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 2px dashed rgba(0, 188, 212, 0.55);
+    animation: spinSlow 12s linear infinite;
+}
+
+.experience-heading {
+    flex: 1;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.3rem 0.75rem;
+    border-radius: var(--border-radius-full);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: rgba(72, 206, 176, 0.15);
+    color: var(--success-color);
+    margin-bottom: var(--spacing-sm);
+}
+
+.status-pill.live .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success-color);
+    box-shadow: 0 0 0 0 rgba(72, 206, 176, 0.6);
+    animation: livePulse 1.8s infinite;
+}
+
+.role-title {
+    font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+    margin-bottom: 0.15rem;
+    background: var(--gradient-2);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.company-name {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 0.35rem;
+}
+
+.dark-mode .company-name {
+    color: #a5a7f0;
+}
+
+.experience-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-color-light);
+    font-size: var(--small-size);
+}
+
+.dark-mode .experience-date {
+    color: var(--dark-text-light);
+}
+
+.experience-summary {
+    margin-bottom: var(--spacing-md);
+    color: var(--text-color-light);
+}
+
+.dark-mode .experience-summary {
+    color: var(--dark-text-light);
+}
+
+.experience-highlights {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: var(--spacing-md);
+}
+
+.highlight-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    opacity: 0;
+    transform: translateX(-16px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.experience-section.in-view .highlight-item {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.experience-section.in-view .highlight-item:nth-child(1) { transition-delay: 0.45s; }
+.experience-section.in-view .highlight-item:nth-child(2) { transition-delay: 0.6s; }
+.experience-section.in-view .highlight-item:nth-child(3) { transition-delay: 0.75s; }
+
+.highlight-item i {
+    color: var(--accent-color);
+    margin-top: 0.25rem;
+    flex-shrink: 0;
+}
+
+.experience-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.experience-tags span {
+    padding: 0.35rem 0.85rem;
+    border-radius: var(--border-radius-full);
+    font-size: 0.8rem;
+    font-weight: 500;
+    background: rgba(94, 96, 206, 0.1);
+    color: var(--primary-color);
+    border: 1px solid rgba(94, 96, 206, 0.2);
+    opacity: 0;
+    transform: translateY(10px) scale(0.9);
+    transition: opacity 0.4s ease, transform 0.4s ease, background var(--transition-fast), color var(--transition-fast);
+}
+
+.experience-section.in-view .experience-tags span {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.experience-section.in-view .experience-tags span:nth-child(1) { transition-delay: 0.85s; }
+.experience-section.in-view .experience-tags span:nth-child(2) { transition-delay: 0.95s; }
+.experience-section.in-view .experience-tags span:nth-child(3) { transition-delay: 1.05s; }
+.experience-section.in-view .experience-tags span:nth-child(4) { transition-delay: 1.15s; }
+.experience-section.in-view .experience-tags span:nth-child(5) { transition-delay: 1.25s; }
+
+.experience-tags span:hover {
+    background: var(--primary-color);
+    color: #fff;
+}
+
+.dark-mode .experience-tags span {
+    background: rgba(94, 96, 206, 0.2);
+    color: #c5c6ff;
+    border-color: rgba(94, 96, 206, 0.35);
+}
+
+/* Timeline enhancements for education */
+.timeline-dot {
+    box-shadow: 0 0 0 0 rgba(94, 96, 206, 0.45);
+    animation: livePulse 2.4s infinite;
+}
+
+.timeline-content {
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.timeline-content:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 36px rgba(94, 96, 206, 0.18);
+}
+
+.timeline-date {
+    color: var(--secondary-color);
+    font-weight: 600;
+    font-size: var(--small-size);
+}
+
+.timeline-institution {
+    color: var(--primary-color);
+    font-weight: 500;
+    margin-bottom: 0.35rem;
+}
+
+.timeline-percentage {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border-radius: var(--border-radius-full);
+    background: rgba(0, 188, 212, 0.12);
+    color: var(--accent-color);
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
 } 

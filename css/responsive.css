@@ -872,6 +872,26 @@
     color: var(--secondary-color);
 }
 
+@media screen and (max-width: 992px) {
+    .experience-showcase {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
+    }
+
+    .experience-visual {
+        transform: none;
+        min-height: 280px;
+    }
+
+    .experience-visual:hover {
+        transform: scale(1.01);
+    }
+
+    .experience-visual img {
+        min-height: 280px;
+    }
+}
+
 @media screen and (max-width: 768px) {
     .timeline-item {
         justify-content: center;
@@ -886,5 +906,39 @@
     .timeline-item:nth-child(even) .timeline-content {
         margin-left: auto;
         margin-right: auto;
+    }
+
+    .experience-meta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .experience-timeline {
+        padding-left: 22px;
+    }
+
+    .company-badge {
+        width: 64px;
+        height: 64px;
+    }
+
+    .experience-card {
+        padding: var(--spacing-md);
+    }
+
+    .section-lead {
+        font-size: 0.95rem;
+        padding: 0 var(--spacing-sm);
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .experience-visual,
+    .experience-visual img {
+        min-height: 220px;
+    }
+
+    .experience-tags span {
+        font-size: 0.75rem;
     }
 } 
