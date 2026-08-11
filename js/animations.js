@@ -418,25 +418,45 @@ if (certCards.length > 0) {
     new TiltEffect(certCards, { max: 10, scale: 1.03 });
 }
 
-// Apply tilt effect to experience card
+// Apply tilt effect to experience card (after it is visible)
 const experienceCards = document.querySelectorAll('.experience-card[data-tilt]');
 if (experienceCards.length > 0) {
-    new TiltEffect(experienceCards, { max: 8, scale: 1.02, perspective: 1200 });
+    new TiltEffect(experienceCards, { max: 6, scale: 1.015, perspective: 1200 });
 }
 
-// Reveal experience section timeline + card animations
+// Reveal experience section timeline + staggered details
 const experienceSection = document.querySelector('.experience-section');
 if (experienceSection) {
+    const activateExperience = () => {
+        experienceSection.classList.add('in-view');
+        // Keep reveal helpers in sync so left/right panels stay visible
+        experienceSection.querySelectorAll('.reveal-left, .reveal-right, .reveal-bottom, .reveal-text')
+            .forEach((el) => el.classList.add('active'));
+    };
+
     const experienceObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
             if (entry.isIntersecting) {
-                entry.target.classList.add('in-view');
+                activateExperience();
                 experienceObserver.unobserve(entry.target);
             }
         });
-    }, { threshold: 0.25 });
+    }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -10% 0px'
+    });
 
     experienceObserver.observe(experienceSection);
+
+    // Fallback: if already near section on load, or observer misses
+    requestAnimationFrame(() => {
+        const rect = experienceSection.getBoundingClientRect();
+        const inSight = rect.top < window.innerHeight * 0.9 && rect.bottom > 80;
+        if (inSight) activateExperience();
+    });
+
+    // Hard safety: never leave details invisible
+    setTimeout(activateExperience, 2500);
 }
 
 // Stagger education timeline items

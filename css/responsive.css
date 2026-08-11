@@ -890,6 +890,10 @@
     .experience-visual img {
         min-height: 280px;
     }
+
+    .stack-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 @media screen and (max-width: 768px) {
@@ -914,7 +918,7 @@
     }
 
     .experience-timeline {
-        padding-left: 22px;
+        padding-left: 28px;
     }
 
     .company-badge {
@@ -930,6 +934,10 @@
         font-size: 0.95rem;
         padding: 0 var(--spacing-sm);
     }
+
+    .highlight-item {
+        font-size: 0.88rem;
+    }
 }
 
 @media screen and (max-width: 480px) {
@@ -939,6 +947,10 @@
     }
 
     .experience-tags span {
-        font-size: 0.75rem;
+        font-size: 0.72rem;
+    }
+
+    .stack-item span {
+        font-size: 0.68rem;
     }
 } 
